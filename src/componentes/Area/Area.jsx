@@ -9,7 +9,7 @@ const Area = (props) => {
 
     return (
 
-        (props.produtos,length > 0) ? <section className="area" style={ corDeFundo }>
+        (props.produtos.length > 0) ? <section className="area" style={ corDeFundo }>
 
             <h3 style={ corSublinhado }>{props.nome}</h3>
             
@@ -20,6 +20,7 @@ const Area = (props) => {
                                                 marca={prodt.marca}
                                                 preco={prodt.preco}
                                                 imagem={prodt.imagem}
+                                                condicao={[prodt.condicao]}
                                             /> )}
             </div>
             

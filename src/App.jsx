@@ -61,7 +61,7 @@ function App() {
                                 nome={area.nome}
                                 corPrimaria={area.corPrimaria}
                                 corSecundaria={area.corSecundaria}
-                                produtos={produtos.filter( prodt => prodt.area === area.nome )}
+                                produtos={produtos.filter( prodt => prodt.secao === area.nome )}
                                />) }
 
     </div>

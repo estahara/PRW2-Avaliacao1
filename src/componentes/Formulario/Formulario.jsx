@@ -4,6 +4,11 @@ import CampoTexto from "../CampoTexto/CampoTexto";
 import ListaSuspensaSecoes from "../ListaSuspensaSecoes/ListaSuspensaSecoes";
 import ListaSuspensaMarcas from "../ListaSuspensaMarcas/ListaSuspensaMarcas";
 import Botao from "../Botao/Botao";
+import hp from '../../assets/marcas/hp.png'
+import dell from '../../assets/marcas/DELL.png'
+import asus from '../../assets/marcas/ASUS.png'
+import positivo from '../../assets/marcas/positivo.png'
+import xingling from '../../assets/marcas/xingling.png'
 
 const Formulario = (props) => {
 
@@ -23,11 +28,19 @@ const Formulario = (props) => {
         'DELL'
     ]
 
+    const imagensMarca = {
+        HP: hp, 
+        DELL: dell,
+        ASUS: asus,
+        POSITIVO: positivo,
+        XINGLING: xingling
+    }
+
     const [area, setArea] = useState('Computadores');
     const [marca, setMarca] = useState('HP');
     const [nome, setNome] = useState('');
     const [preco, setPreco] = useState('');
-    const [imagem, setImagem] = useState('');
+    const [condicao, setCondicao] = useState('');
 
 
     const aoSalvar = (evento) => {
@@ -38,13 +51,15 @@ const Formulario = (props) => {
                 "secao" : area,
                 "nome" : nome,
                 "preco" : preco,
-                "imagem" : imagem
+                "imagem" : imagensMarca[marca] || hp,
+                "condicao" : condicao
             }
         )
+
         setNome('');
-        setMarca('');
-        setImagem('');
+        setMarca('HP');
         setArea('Computadores');
+        setCondicao('');
     }
 
     return (
@@ -82,12 +97,27 @@ const Formulario = (props) => {
                     aoAlterado={valor => setPreco(valor)}
                 />
 
-                <CampoTexto
-                    label="Imagem"
-                    placeholder="Digite o endereço da imagem"
-                    valor={imagem}
-                    aoAlterado={valor => setImagem(valor)}
-                />
+                <div className="radio-group">
+                    <label className="radio-opcao">
+                        <input
+                            type="radio"
+                            value="Novo"
+                            checked={condicao === 'Novo'}
+                            onChange={(e) => setCondicao(e.target.value)}
+                        />
+                        Novo
+                    </label>
+
+                    <label className="radio-opcao">
+                        <input
+                            type="radio"
+                            value="Usado"
+                            checked={condicao === 'Usado'}
+                            onChange={(e) => setCondicao(e.target.value)}
+                        />
+                        Usado
+                    </label>
+                </div>
 
 
                 <Botao>Inserir Produto</Botao>
